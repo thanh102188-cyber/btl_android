@@ -110,14 +110,33 @@
                             android:paddingBottom="12dp" />
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnLuuMon"
-                        style="@style/Widget.LichThiDeadline.Button.Primary"
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="48dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:text="@string/save_subject"
-                        tools:ignore="VisualLintButtonSize" />
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnLuuMon"
+                            style="@style/Widget.LichThiDeadline.Button.Primary"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="@string/save_subject"
+                            tools:ignore="VisualLintButtonSize" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnHuyMon"
+                            style="@style/Widget.LichThiDeadline.Button.Outlined"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/cancel"
+                            android:visibility="gone"
+                            tools:ignore="VisualLintButtonSize"
+                            tools:visibility="gone" />
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -130,19 +149,16 @@
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
-            <LinearLayout
-                android:id="@+id/layoutSubjectList"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvMonHoc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:orientation="vertical"
+                android:nestedScrollingEnabled="false"
                 android:visibility="gone"
-                tools:visibility="gone">
-
-                <include layout="@layout/item_subject" />
-
-                <include layout="@layout/item_subject" />
-            </LinearLayout>
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/item_subject"
+                tools:visibility="gone" />
 
             <LinearLayout
                 android:id="@+id/layoutEmptySubjects"

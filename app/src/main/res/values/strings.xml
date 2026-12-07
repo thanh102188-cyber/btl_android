@@ -63,5 +63,9 @@
     <string name="update_semester">Cập nhật học kỳ</string>
     <string name="cancel">Hủy</string>
     <string name="confirm_delete_semester">Xóa học kỳ</string>
-    <string name="confirm_delete_semester_msg">Bạn có chắc chắn muốn xóa học kỳ này không? Các môn học và lịch thuộc học kỳ này cũng sẽ bị xóa.</string>
+    <string name="confirm_delete_semester_msg">Bạn có chắc chắn muốn xóa học kỳ này không? (Các môn học và lịch thuộc học kỳ này cũng sẽ bị xóa.)</string>
+
+    <string name="update_subject">Cập nhật môn học</string>
+    <string name="confirm_delete_subject">Xóa môn học</string>
+    <string name="confirm_delete_subject_msg">Bạn có chắc chắn muốn xóa môn học này không? (Các lịch thi và hạn nộp thuộc môn này cũng sẽ bị xóa.)</string>
 </resources>
