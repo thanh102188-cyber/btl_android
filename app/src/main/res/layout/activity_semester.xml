@@ -159,15 +159,16 @@
                     tools:text="2 học kỳ" />
             </LinearLayout>
 
-            <LinearLayout
-                android:id="@+id/listHocKy"
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvHocKy"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:orientation="vertical"
+                android:nestedScrollingEnabled="false"
                 android:visibility="gone"
-                tools:visibility="gone">
-            </LinearLayout>
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/item_semester"
+                tools:visibility="gone" />
 
             <LinearLayout
                 android:id="@+id/layoutEmptySemesters"

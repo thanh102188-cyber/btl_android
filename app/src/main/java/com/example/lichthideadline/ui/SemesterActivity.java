@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -12,8 +11,11 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.lichthideadline.R;
+import com.example.lichthideadline.adapter.SemesterAdapter;
 import com.example.lichthideadline.data.HocKyDao;
 import com.example.lichthideadline.model.HocKy;
 import com.google.android.material.button.MaterialButton;
@@ -21,7 +23,7 @@ import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.List;
 
-public class SemesterActivity extends AppCompatActivity {
+public class SemesterActivity extends AppCompatActivity implements SemesterAdapter.OnSemesterActionListener {
     public static final String EXTRA_HOC_KY_ID = "hoc_ky_id";
     public static final String EXTRA_TEN_HOC_KY = "ten_hoc_ky";
     public static final String EXTRA_NAM_HOC = "nam_hoc";
@@ -32,7 +34,8 @@ public class SemesterActivity extends AppCompatActivity {
     private MaterialButton btnThemHocKy;
     private MaterialButton btnHuyHocKy;
     private TextView txtSemesterCount;
-    private LinearLayout listHocKy;
+    private RecyclerView rvHocKy;
+    private SemesterAdapter semesterAdapter;
     private LinearLayout layoutEmptySemesters;
 
     private HocKyDao hocKyDao;
@@ -46,6 +49,7 @@ public class SemesterActivity extends AppCompatActivity {
         hocKyDao = new HocKyDao(this);
 
         bindView();
+        setupRecyclerView();
         setupEvents();
     }
 
@@ -56,8 +60,14 @@ public class SemesterActivity extends AppCompatActivity {
         btnThemHocKy = findViewById(R.id.btnThemHocKy);
         btnHuyHocKy = findViewById(R.id.btnHuyHocKy);
         txtSemesterCount = findViewById(R.id.txtSemesterCount);
-        listHocKy = findViewById(R.id.listHocKy);
+        rvHocKy = findViewById(R.id.rvHocKy);
         layoutEmptySemesters = findViewById(R.id.layoutEmptySemesters);
+    }
+
+    private void setupRecyclerView() {
+        semesterAdapter = new SemesterAdapter(this);
+        rvHocKy.setLayoutManager(new LinearLayoutManager(this));
+        rvHocKy.setAdapter(semesterAdapter);
     }
 
     private void setupEvents() {
@@ -165,47 +175,22 @@ public class SemesterActivity extends AppCompatActivity {
     @SuppressLint("SetTextI18n")
     private void loadHocKy() {
         List<HocKy> danhSachHocKy = hocKyDao.getList();
-
-        listHocKy.removeAllViews();
-
         int soLuong = danhSachHocKy.size();
 
         if (soLuong == 0) {
             txtSemesterCount.setText("0 học kỳ");
-            listHocKy.setVisibility(View.GONE);
+            rvHocKy.setVisibility(View.GONE);
             layoutEmptySemesters.setVisibility(View.VISIBLE);
+            semesterAdapter.updateData(danhSachHocKy);
             return;
         }
 
         txtSemesterCount.setText(soLuong + " học kỳ");
 
-        listHocKy.setVisibility(View.VISIBLE);
+        rvHocKy.setVisibility(View.VISIBLE);
         layoutEmptySemesters.setVisibility(View.GONE);
 
-        for (HocKy hk : danhSachHocKy) {
-            View itemView = LayoutInflater.from(this)
-                    .inflate(R.layout.item_semester, listHocKy, false);
-
-            TextView txtItemSemesterName = itemView.findViewById(R.id.txtItemSemesterName);
-            TextView txtItemSchoolYear = itemView.findViewById(R.id.txtItemSchoolYear);
-
-            MaterialButton btnOpenSubjects = itemView.findViewById(R.id.btnOpenSubjects);
-            MaterialButton btnSuaHocKy = itemView.findViewById(R.id.btnSuaHocKy);
-            MaterialButton btnXoaHocKy = itemView.findViewById(R.id.btnXoaHocKy);
-
-            txtItemSemesterName.setText(hk.getTen());
-            txtItemSchoolYear.setText(hk.getNamHoc());
-
-            btnOpenSubjects.setOnClickListener(view -> moManHinhMonHoc(hk));
-            if (btnSuaHocKy != null) {
-                btnSuaHocKy.setOnClickListener(view -> startEditHocKy(hk));
-            }
-            if (btnXoaHocKy != null) {
-                btnXoaHocKy.setOnClickListener(view -> confirmDeleteHocKy(hk));
-            }
-
-            listHocKy.addView(itemView);
-        }
+        semesterAdapter.updateData(danhSachHocKy);
     }
 
     private void moManHinhMonHoc(HocKy hk) {
@@ -232,5 +217,20 @@ public class SemesterActivity extends AppCompatActivity {
         }
 
         super.onDestroy();
+    }
+
+    @Override
+    public void onOpenSubjects(HocKy hk) {
+        moManHinhMonHoc(hk);
+    }
+
+    @Override
+    public void onEdit(HocKy hk) {
+        startEditHocKy(hk);
+    }
+
+    @Override
+    public void onDelete(HocKy hk) {
+        confirmDeleteHocKy(hk);
     }
 }
