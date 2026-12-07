@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Lịch Thi &amp; Deadline</string>
+    <string name="brand_name">VMU Planner</string>
+    <string name="vmu_logo_content_description">Biểu trưng Trường Đại học Hàng hải Việt Nam</string>
     <string name="home_eyebrow">KẾ HOẠCH HỌC TẬP</string>
     <string name="home_title">Lịch của bạn</string>
     <string name="add_event">+ Thêm lịch</string>
